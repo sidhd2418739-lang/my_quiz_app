@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>વિચરતી અને વિમુક્ત જાતિઓ ક્વિઝ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Noto Sans Gujarati', sans-serif;
+            background: linear-gradient(135deg, #f0f8ff 0%, #e6f7ff 100%);
+            color: #333;
+            line-height: 1.6;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .app-container {
+            width: 100%;
+            max-width: 800px;
+            background-color: #ffffff;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #e0e0e0;
+        }
+        .quiz-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .quiz-title h1 {
+            color: #4CAF50;
+            font-size: 1.8em;
+            margin: 0;
+            line-height: 1.2;
+        }
+        .quiz-title h2 {
+            color: #FF5722;
+            font-size: 1.5em;
+            margin: 10px 0;
+            line-height: 1.2;
+        }
+        .quiz-title p {
+            color: #3F51B5;
+            font-size: 1.2em;
+            margin: 5px 0;
+        }
+        .quiz-title .teacher {
+            color: #9C27B0;
+            font-size: 1.1em;
+            margin-top: 15px;
+        }
+        .screen {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            width: 100%;
+            padding: 20px;
+        }
+        #start-screen {
+            display: flex;
+        }
+        .form-group {
+            margin-bottom: 20px;
+            width: 100%;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        .form-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 10px;
+            font-size: 1rem;
+            box-sizing: border-box;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .form-group input:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 8px rgba(0,123,255,0.2);
+            outline: none;
+        }
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding: 10px;
+            background-color: #f8f9fa;
+            border-radius: 10px;
+            border: 1px solid #e9ecef;
+        }
+        .quiz-progress, .quiz-timer {
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .quiz-timer {
+            color: #d9534f;
+        }
+        .question-block {
+            background-color: #e6f7ff;
+            margin-bottom: 20px;
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 6px solid #007bff;
+            text-align: left;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #004085;
+            margin-bottom: 20px;
+        }
+        .options-list {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        .option-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 12px;
+            cursor: pointer;
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
+        }
+        .option-item:hover {
+            background-color: #cce7ff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,123,255,0.1);
+        }
+        .option-item input[type="radio"] {
+            margin-right: 15px;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            width: 22px;
+            height: 22px;
+            border: 2px solid #007bff;
+            border-radius: 50%;
+            position: relative;
+            outline: none;
+            cursor: pointer;
+            transition: border-color 0.3s;
+        }
+        .option-item input[type="radio"]:checked {
+            border-color: #0056b3;
+        }
+        .option-item input[type="radio"]:checked::before {
+            content: '';
+            display: block;
+            width: 14px;
+            height: 14px;
+            background-color: #007bff;
+            border-radius: 50%;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+        .option-text {
+            flex-grow: 1;
+        }
+        .feedback {
+            font-weight: bold;
+            margin-top: 10px;
+            padding-left: 35px;
+        }
+        .feedback.correct {
+            color: #28a745;
+        }
+        .feedback.incorrect {
+            color: #dc3545;
+        }
+        .button-container {
+            text-align: center;
+            margin-top: 30px;
+        }
+        .button-container button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .button-container button:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        .button-container button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+            box-shadow: none;
+            transform: none;
+        }
+        .option-item.correct {
+            background-color: #d4edda;
+            border-color: #28a745;
+        }
+        .option-item.incorrect {
+            background-color: #f8d7da;
+            border-color: #dc3545;
+        }
+        #results-screen {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        #quiz-results {
+            width: 100%;
+            padding: 30px;
+            border-radius: 15px;
+            background: linear-gradient(to bottom, #e6f7ff, #ffffff);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            border: 1px solid #cce7ff;
+        }
+        #quiz-results h2 {
+            color: #007bff;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+        #quiz-results p {
+            font-size: 1.1rem;
+            margin: 10px 0;
+        }
+        #resultScore {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #28a745;
+        }
+        #pdfDownloadBtn, #generateMoreButton, #certificateDownloadBtn {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            margin-top: 20px;
+            margin: 5px;
+        }
+        #pdfDownloadBtn:hover, #generateMoreButton:hover, #certificateDownloadBtn:hover {
+            background-color: #0056b3;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        }
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 9999;
+            display: none;
+        }
+        .confetti-container.active {
+            display: block;
+        }
+        .confetti-piece {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #007bff;
+            opacity: 0;
+            animation: confetti-fall 5s linear forwards;
+        }
+        .confetti-piece.red { background-color: #ff5733; }
+        .confetti-piece.blue { background-color: #337bff; }
+        .confetti-piece.green { background-color: #28a745; }
+        .confetti-piece.purple { background-color: #6f42c1; }
+        .confetti-piece.orange { background-color: #fd7e14; }
+        .confetti-piece.yellow { background-color: #ffc107; }
+
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100vh) rotateZ(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotateZ(720deg); opacity: 0; }
+        }
+        .correct-answer-text {
+            color: #28a745;
+            font-weight: bold;
+        }
+        .explanation-container {
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #fff3e6;
+            border-radius: 10px;
+            border-left: 4px solid #ff9800;
+        }
+        .loading-spinner {
+            display: none;
+            text-align: center;
+            padding: 20px;
+        }
+        .loading-spinner::after {
+            content: ' ';
+            display: block;
+            width: 40px;
+            height: 40px;
+            margin: 8px auto;
+            border-radius: 50%;
+            border: 6px solid #007bff;
+            border-color: #007bff transparent #007bff transparent;
+            animation: spin 1.2s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .explanation-button, .tts-button, .generate-button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            font-size: 0.95rem;
+            border-radius: 25px;
+        }
+        .screen-transition {
+            transition: opacity 0.5s ease-in-out;
+            opacity: 0;
+        }
+        .screen-transition.active {
+            opacity: 1;
+        }
+        /* Style for the custom alert box */
+        .custom-alert {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+            z-index: 10000;
+            text-align: center;
+            font-size: 1.2rem;
+            border: 1px solid #ddd;
+        }
+        .custom-alert button {
+            margin-top: 20px;
+            background-color: #007bff;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+        }
+        .custom-alert button:hover {
+            background-color: #0056b3;
+        }
+        .response-text {
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 15px;
+        }
+        .response-text.correct {
+            color: #28a745;
+        }
+        .response-text.incorrect {
+            color: #dc3545;
+        }
+        #certificate-container {
+            display: none;
+            width: 100%;
+            max-width: 900px;
+            aspect-ratio: 1.414/1;
+            background-color: #ffffff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            padding: 50px;
+            text-align: center;
+            box-sizing: border-box;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%"><defs><linearGradient id="g" x1="0%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#f8f0ff;stop-opacity:1" /><stop offset="100%" style="stop-color:#ffffff;stop-opacity:1" /></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)" /></svg>');
+            background-repeat: no-repeat;
+            background-position: center;
+            background-size: cover;
+            border-style: solid;
+            border-width: 5px;
+            border-image: linear-gradient(to right, #ffd700, #b8860b, #ffd700) 1;
+        }
+        .certificate-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            margin: 10px;
+            background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%" viewBox="0 0 100 100"><defs><linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#b8860b;stop-opacity:1" /><stop offset="100%" style="stop-color:#ffd700;stop-opacity:1" /></linearGradient><linearGradient id="grad2" x1="100%" y1="0%" x2="0%" y2="100%"><stop offset="0%" style="stop-color:#b8860b;stop-opacity:1" /><stop offset="100%" style="stop-color:#ffd700;stop-opacity:1" /></linearGradient></defs><path d="M0 0 C 30 0, 0 30, 0 50 L 0 0 Z" fill="url(#grad1)"/><path d="M100 0 C 70 0, 100 30, 100 50 L 100 0 Z" fill="url(#grad2)"/><path d="M0 100 C 30 100, 0 70, 0 50 L 0 100 Z" fill="url(#grad2)"/><path d="M100 100 C 70 100, 100 70, 100 50 L 100 100 Z" fill="url(#grad1)"/></svg>');
+            background-repeat: no-repeat;
+            background-size: 50% 50%;
+            background-position: top left, top right, bottom left, bottom right;
+        }
+        .certificate-header {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #663399;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 20px;
+            padding: 10px 20px;
+            border: 2px solid;
+            border-image: linear-gradient(to right, #b8860b, #ffd700) 1;
+            display: inline-block;
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+        }
+        .certificate-body {
+            font-size: 1.2em;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+        .certificate-name {
+            font-size: 2.5em;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #663399;
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        .signature-section {
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-end;
+            margin-top: 50px;
+        }
+        .signature-block {
+            text-align: center;
+        }
+        .signature-line {
+            width: 200px;
+            border-bottom: 2px solid #555;
+            margin-bottom: 5px;
+        }
+        .signature-name {
+            font-size: 1em;
+            font-weight: 700;
+            color: #333;
+        }
+        .certificate-title-box {
+            position: relative;
+            display: inline-block;
+            padding: 10px 20px;
+            margin-bottom: 20px;
+        }
+        .certificate-title-box::before,
+        .certificate-title-box::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-style: solid;
+            border-width: 3px;
+            border-image: linear-gradient(to right, #FFD700, #DAA520, #B8860B, #FFD700) 1;
+            top: 0;
+            left: 0;
+            box-sizing: border-box;
+            pointer-events: none;
+        }
+        .certificate-title-box::after {
+            top: 6px;
+            left: 6px;
+            border-image: linear-gradient(to right, #663399, #8A2BE2, #6A5ACD, #663399) 1;
+        }
+        @media (max-width: 768px) {
+            .certificate-container {
+                border-width: 5px;
+                padding: 20px;
+            }
+            .certificate-header {
+                font-size: 1.5em;
+            }
+            .certificate-name {
+                font-size: 1.8em;
+            }
+            .certificate-body {
+                font-size: 1em;
+            }
+            .signature-section {
+                flex-direction: column;
+                margin-top: 30px;
+            }
+            .signature-block {
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app-container">
+
+        <!-- Start Screen -->
+        <div id="start-screen" class="screen">
+            <div class="quiz-title">
+                <h1>લહેડી ફળિયા કાળીડુંગરી પ્રા. શાળા</h1>
+                <h2>ગણિત વિજ્ઞાન પર્યાવરણ પ્રદર્શન ૨૦૨૫-૨૬</h2>
+                <p>બાળ વૈજ્ઞાનિક : ૧. પટેલ કલ્પેશભાઈ કનુભાઈ</p>
+                <p>૨. પટેલ પરેશભાઈ કોલાભાઈ</p>
+                <p class="teacher">માર્ગદર્શક શિક્ષક : શ્રી ઈશ્વરસિંહ બારીઆ</p>
+            </div>
+            <div class="form-group">
+                <label for="studentName">તમારું નામ દાખલ કરો:</label>
+                <input type="text" id="studentName" placeholder="દા.ત., ઈશ્વરસિંહ બારીઆ ">
+            </div>
+            <button id="startButton">ક્વિઝ શરૂ કરો</button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen screen-transition">
+            <div class="quiz-header">
+                <span class="quiz-progress" id="quiz-progress">પ્રશ્ન ૧/૨૦</span>
+                <span class="quiz-timer" id="quiz-timer">સમય: ૪૫</span>
+            </div>
+            <div id="quiz-content"></div>
+            <div class="button-container">
+                <button id="nextButton">આગળનો પ્રશ્ન</button>
+            </div>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen screen-transition">
+            <h1>પરિણામ</h1>
+            <div id="quiz-results">
+                <h2>ક્વિઝ રિપોર્ટ</h2>
+                <p><strong>વિદ્યાર્થીનું નામ:</strong> <span id="resultName"></span></p>
+                <p><strong>એકમનું નામ:</strong> વિચરતી અને વિમુક્ત જાતિઓ</p>
+                <p><strong>લીધેલ સમય:</strong> <span id="resultTime"></span></p>
+                <p><strong>સ્કોર:</strong> <span id="resultScore"></span></p>
+                <div class="button-container">
+                    <button id="pdfDownloadBtn">પરિણામની PDF ડાઉનલોડ કરો</button>
+                    <button id="certificateDownloadBtn">સર્ટિફિકેટ ડાઉનલોડ કરો</button>
+                </div>
+            </div>
+            <button class="generate-button" id="generateMoreButton">નવા પ્રશ્નો જનરેટ કરો ✨</button>
+        </div>
+
+        <!-- Certificate Container (Hidden) -->
+        <div id="certificate-container">
+            <div class="certificate-title-box">
+                <h2 style="font-size: 2.5em; color: #663399; margin: 0; font-weight: bold;">પ્રમાણપત્ર</h2>
+            </div>
+            <p style="font-size: 1.2em; color: #555; line-height: 1.8; margin-top: 20px;">
+                આ પ્રમાણપત્ર સન્માનપૂર્વક <span class="certificate-name" id="certificateName"></span> ને ક્વિઝમાં ભાગ લેવા બદલ અને <span id="certificateScore"></span> સ્કોર સાથે શ્રેષ્ઠ પ્રદર્શન કરવા બદલ આપવામાં આવે છે.
+            </p>
+            <p style="font-size: 1.2em; color: #555; line-height: 1.8; margin-bottom: 30px;">
+                અભિનંદન! તમે આ ક્વિઝમાં ભાગ લીધો અને તેમાં તમારી મહેનત અને જ્ઞાનનું પ્રદર્શન કર્યું છે. તમારા ઉજ્જવળ ભવિષ્ય માટે હાર્દિક શુભેચ્છાઓ.
+            </p>
+            <div style="font-size: 1.2em; color: #555; margin-top: 40px; text-align: right;">
+                <p>તારીખ: <span id="certificateDate"></span></p>
+                <p>આયોજક: લહેડી ફ.કાળીડુંગરી પ્રા.શાળા</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Alert Box -->
+    <div id="customAlert" class="custom-alert">
+        <p id="alertMessage"></p>
+        <button id="alertCloseButton">ઓકે</button>
+    </div>
+    
+    <div class="confetti-container" id="confetti-container"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const startScreen = document.getElementById('start-screen');
+            const quizScreen = document.getElementById('quiz-screen');
+            const resultsScreen = document.getElementById('results-screen');
+            const studentNameInput = document.getElementById('studentName');
+            const startButton = document.getElementById('startButton');
+            const quizProgress = document.getElementById('quiz-progress');
+            const quizTimer = document.getElementById('quiz-timer');
+            const quizContent = document.getElementById('quiz-content');
+            const nextButton = document.getElementById('nextButton');
+            const resultName = document.getElementById('resultName');
+            const resultTime = document.getElementById('resultTime');
+            const resultScore = document.getElementById('resultScore');
+            const pdfDownloadBtn = document.getElementById('pdfDownloadBtn');
+            const certificateDownloadBtn = document.getElementById('certificateDownloadBtn');
+            const generateMoreButton = document.getElementById('generateMoreButton');
+            const confettiContainer = document.getElementById('confetti-container');
+            const customAlert = document.getElementById('customAlert');
+            const alertMessage = document.getElementById('alertMessage');
+            const alertCloseButton = document.getElementById('alertCloseButton');
+            const certificateContainer = document.getElementById('certificate-container');
+            const certificateName = document.getElementById('certificateName');
+            const certificateScore = document.getElementById('certificateScore');
+            const certificateDate = document.getElementById('certificateDate');
+            
+            const API_KEY = "";
+            const API_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-05-20:generateContent?key=" + API_KEY;
+            const TTS_URL = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-tts:generateContent?key=" + API_KEY;
+
+            let currentQuestionIndex = 0;
+            let score = 0;
+            let timer;
+            let timeLeft = 45;
+            let quizStartTime;
+            let quizData = [];
+            let studentName = '';
+            let quizTopic = "વિચરતી અને વિમુક્ત જાતિઓ";
+
+            function showCustomAlert(message) {
+                alertMessage.textContent = message;
+                customAlert.style.display = 'block';
+            }
+
+            alertCloseButton.addEventListener('click', () => {
+                customAlert.style.display = 'none';
+            });
+
+            const initialQuizData = [
+                {
+                    question: "ભારતમાં વિચરતી અને વિમુક્ત જાતિઓ માટે કયા પંચની રચના કરવામાં આવી હતી?",
+                    options: ["કાકાસાહેબ કાલેલકર પંચ", "મંડલ પંચ", "રેન્કે પંચ", "જસ્ટિસ ઇસા પંચ"],
+                    answer: "રેન્કે પંચ",
+                    explanation: "રેન્કે પંચની રચના વિચરતી અને વિમુક્ત જાતિઓની પરિસ્થિતિનો અભ્યાસ કરવા માટે કરવામાં આવી હતી."
+                },
+                {
+                    question: "વિમુક્ત જાતિઓ કાયદાકીય રીતે કેવી રીતે ઓળખાય છે?",
+                    options: ["ગુનાહિત જાતિઓ", "કાયદાકીય કલમ", "નોટિફાઇડ ટ્રાઇબ્સ", "ડી-નોટિફાઇડ ટ્રાઇબ્સ"],
+                    answer: "ડી-નોટિફાઇડ ટ્રાઇબ્સ",
+                    explanation: "ક્રિમિનલ ટ્રાઈબ્સ એક્ટ, ૧૮૭૧ હેઠળ જે જાતિઓને 'ગુનાહિત' જાહેર કરાઈ હતી, તેમને ૧૯૫૨માં આ કાયદો રદ થયા પછી 'ડી-નોટિફાઇડ ટ્રાઇબ્સ' તરીકે ઓળખવામાં આવે છે."
+                },
+                {
+                    question: "વિચરતી જાતિઓના રહેઠાણનું સ્વરૂપ કેવું હોય છે?",
+                    options: ["કાયમી મકાનો", "ઝૂંપડા", "વાડો અને તંબુ", "પથ્થરના ઘર"],
+                    answer: "વાડો અને તંબુ",
+                    explanation: "વિચરતી જાતિઓ સતત એક જગ્યાએથી બીજી જગ્યાએ સ્થળાંતર કરતી રહે છે, તેથી તેઓ તંબુ કે કામચલાઉ વાડામાં રહે છે."
+                },
+                {
+                    question: "ભારત સરકાર દ્વારા વિચરતી અને વિમુક્ત જાતિઓના કલ્યાણ માટે કઈ યોજનાઓ ચલાવવામાં આવે છે?",
+                    options: ["PM જન ધન યોજના", "PM કિસાન સન્માન નિધિ", "શિક્ષણ અને આરોગ્ય સંબંધિત યોજનાઓ", "PM આવાસ યોજના"],
+                    answer: "શિક્ષણ અને આરોગ્ય સંબંધિત યોજનાઓ",
+                    explanation: "ભારત સરકાર દ્વારા વિચરતી અને વિમુક્ત જાતિઓના ઉત્થાન માટે શિક્ષણ, આરોગ્ય અને આવાસ જેવી વિવિધ યોજનાઓ ચલાવવામાં આવે છે."
+                },
+                {
+                    question: "વિમુક્ત જાતિઓનો ઐતિહાસિક સંબંધ કયા કાયદા સાથે છે?",
+                    options: ["ભારતીય દંડ સંહિતા, 1860", "ક્રિમિનલ ટ્રાઇબ્સ એક્ટ, 1871", "જમીન સુધારણા કાયદો, 1950", "બંધારણ (સુધારો) અધિનિયમ"],
+                    answer: "ક્રિમિનલ ટ્રાઇબ્સ એક્ટ, 1871",
+                    explanation: "વિમુક્ત જાતિઓનો ઉદ્ભવ ક્રિમિનલ ટ્રાઇબ્સ એક્ટ, ૧૮૭૧ માંથી થયો છે, જેણે આ જાતિઓને ગુનાહિત જાહેર કરી હતી."
+                },
+                {
+                    question: "બંજર લોકો સામાન્ય રીતે કયા પ્રકારના વેપાર સાથે સંકળાયેલા છે?",
+                    options: ["લાકડકામ", "પશુ ઉછેર અને વ્યાપાર", "દરિયાઈ વેપાર", "મોટર રિપેરિંગ"],
+                    answer: "પશુ ઉછેર અને વ્યાપાર",
+                    explanation: "બંજર લોકો વિચરતી જાતિના છે અને સામાન્ય રીતે પશુ ઉછેર અને વ્યાપાર જેવા વ્યવસાયો સાથે સંકળાયેલા છે."
+                },
+                {
+                    question: "દેવીપૂજક સમુદાયના લોકો કઈ કલા સાથે સંકળાયેલા છે?",
+                    options: ["પથ્થર કોતરણી", "લાકડકામ", "ભવાઈ અને નૃત્ય", "માટીકામ"],
+                    answer: "ભવાઈ અને નૃત્ય",
+                    explanation: "દેવીપૂજક સમુદાયના લોકો ભવાઈ અને નૃત્ય જેવી લોકકલાઓ સાથે સંકળાયેલા છે, જે તેમની સાંસ્કૃતિક ઓળખનો ભાગ છે."
+                },
+                {
+                    question: "ભારતીય બંધારણના કયા અનુચ્છેદ હેઠળ વિચરતી અને વિમુક્ત જાતિઓને વિશેષ લાભ આપવામાં આવ્યા છે?",
+                    options: ["અનુચ્છેદ ૧૫(૪)", "અનુચ્છેદ ૧૬(૪)", "અનુચ્છેદ ૧૫(૪) અને ૧૬(૪)", "અનુચ્છેદ ૧૭"],
+                    answer: "અનુચ્છેદ ૧૫(૪) અને ૧૬(૪)",
+                    explanation: "અનુચ્છેદ ૧૫(૪) અને ૧૬(૪) રાજ્યને શૈક્ષણિક અને સામાજિક રીતે પછાત વર્ગો, જેમાં વિચરતી અને વિમુક્ત જાતિઓનો સમાવેશ થાય છે, માટે વિશેષ જોગવાઈઓ કરવાની સત્તા આપે છે."
+                },
+                {
+                    question: "વિચરતી જાતિઓના કલ્યાણ માટે કયા વિભાગની સ્થાપના કરવામાં આવી છે?",
+                    options: ["સામાજિક ન્યાય અને અધિકારીતા વિભાગ", "આદિજાતિ વિકાસ વિભાગ", "શ્રમ અને રોજગાર વિભાગ", "મહિલા અને બાળ વિકાસ વિભાગ"],
+                    answer: "સામાજિક ન્યાય અને અધિકારીતા વિભાગ",
+                    explanation: "સામાજિક ન્યાય અને અધિકારીતા વિભાગ વિચરતી અને વિમુક્ત જાતિઓ સહિત સામાજિક રીતે પછાત વર્ગોના કલ્યાણ માટે જવાબદાર છે."
+                },
+                {
+                    question: "વિચરતી જાતિઓ માટે 'રોડમેપ' કયા પ્રકારનો હોય છે?",
+                    options: ["નકશો", "ભવિષ્યની યોજના", "જાતિ આધારિત દસ્તાવેજ", "રહેઠાણ માટેનો વિસ્તાર"],
+                    answer: "ભવિષ્યની યોજના",
+                    explanation: "રોડમેપ એ ભવિષ્યની યોજના છે જે વિચરતી જાતિઓના વિકાસ માટેની દિશા અને લક્ષ્યો નક્કી કરે છે."
+                },
+                {
+                    question: "વિચરતી અને વિમુક્ત જાતિઓને 'નોમાડિક અને ડી-નોટિફાઇડ ટ્રાઇબ્સ' તરીકે ઓળખવામાં આવે છે. આ નામનો અર્થ શું છે?",
+                    options: ["સ્થળાંતર કરતી અને ગુનાહિત", "સ્થિર અને શાંતિપૂર્ણ", "વિચરતી અને ગુનાહિત", "સ્થળાંતર કરતી અને નોટિફાઇડ"],
+                    answer: "સ્થળાંતર કરતી અને ગુનાહિત",
+                    explanation: "વિચરતી (નોમાડિક) એટલે કે સ્થળાંતર કરતી અને વિમુક્ત (ડી-નોટિફાઇડ) એટલે કે જેમને ગુનાહિત જાતિ તરીકે જાહેર કરવામાં આવી હતી."
+                },
+                {
+                    question: "કાલબેલિયા નૃત્ય કયા સમુદાય સાથે સંકળાયેલું છે?",
+                    options: ["ગડીયા લોહાર", "કંજર", "ભોપા", "કાલબેલિયા"],
+                    answer: "કાલબેલિયા",
+                    explanation: "કાલબેલિયા નૃત્ય રાજસ્થાનના કાલબેલિયા સમુદાયનું પ્રખ્યાત લોકનૃત્ય છે."
+                },
+                {
+                    question: "ગડીયા લોહાર સમુદાયના લોકો કયો વ્યવસાય કરે છે?",
+                    options: ["લોઢાનું કામ", "લાકડાનું કામ", "કૃષિ", "વેપાર"],
+                    answer: "લોઢાનું કામ",
+                    explanation: "ગડીયા લોહાર સમુદાયના લોકો લોઢાનું કામ કરે છે અને તે તેમનો પરંપરાગત વ્યવસાય છે."
+                },
+                {
+                    question: "વિચરતી અને વિમુક્ત જાતિઓ માટેની રાજ્ય સરકારની યોજનાઓનો મુખ્ય હેતુ શું છે?",
+                    options: ["આવાસ આપવો", "શિક્ષણ આપવો", "રોજગારી આપવી", "ઉપરોક્ત તમામ"],
+                    answer: "ઉપરોક્ત તમામ",
+                    explanation: "રાજ્ય સરકારની યોજનાઓનો મુખ્ય હેતુ આ જાતિઓને શિક્ષણ, આવાસ અને રોજગારી આપીને તેમનો સર્વાંગી વિકાસ કરવાનો છે."
+                },
+                {
+                    question: "ભારતમાં વિચરતી અને વિમુક્ત જાતિઓનું પ્રમાણ કેટલું છે?",
+                    options: ["લગભગ ૧%", "લગભગ ૫%", "લગભગ ૧૦%", "લગભગ ૧૫%"],
+                    answer: "લગભગ ૧૦%",
+                    explanation: "એક અંદાજ મુજબ, ભારતમાં વિચરતી અને વિમુક્ત જાતિઓનું પ્રમાણ લગભગ ૧૦% જેટલું છે."
+                },
+                {
+                    question: "વિચરતી જાતિઓના બાળકોને શિક્ષણ આપવા માટે કયા પ્રકારના શાળાઓ શરૂ કરવામાં આવી છે?",
+                    options: ["આશ્રમશાળાઓ", "ખાનગી શાળાઓ", "સરકારી શાળાઓ", "મોબાઈલ શાળાઓ"],
+                    answer: "મોબાઈલ શાળાઓ",
+                    explanation: "વિચરતી જાતિઓ સતત સ્થળાંતર કરતી હોવાથી, તેમના બાળકોને શિક્ષણ આપવા માટે મોબાઈલ શાળાઓ શરૂ કરવામાં આવી છે જે તેમની સાથે ફરે છે."
+                },
+                {
+                    question: "કયો સમુદાય મુખ્યત્વે પરંપરાગત રીતે મદારી અને જાદુગર તરીકે ઓળખાય છે?",
+                    options: ["કાલબેલિયા", "નટ", "મદારી", "ભોપા"],
+                    answer: "મદારી",
+                    explanation: "મદારી સમુદાયના લોકો પરંપરાગત રીતે સાપને નચાવવા અને જાદુના ખેલ બતાવવા માટે જાણીતા છે."
+                },
+                {
+                    question: "ગુજરાતમાં કયો સમુદાય પશુ ઉછેર અને વ્યાપાર સાથે સંકળાયેલો છે?",
+                    options: ["રબારી", "ભરવાડ", "માલધારી", "ઉપરોક્ત તમામ"],
+                    answer: "ઉપરોક્ત તમામ",
+                    explanation: "ગુજરાતમાં રબારી, ભરવાડ, અને માલધારી જેવા સમુદાયો પશુ ઉછેર અને વ્યાપાર સાથે સંકળાયેલા છે."
+                },
+                {
+                    question: "વિમુક્ત જાતિઓને કયા સમાજમાં સમાવેશ કરવામાં આવ્યો છે?",
+                    options: ["સામાજિક ન્યાય વિભાગ", "સંરક્ષણ વિભાગ", "આદિજાતિ વિભાગ", "સામાજિક અને શૈક્ષણિક રીતે પછાત વર્ગ"],
+                    answer: "સામાજિક અને શૈક્ષણિક રીતે પછાત વર્ગ",
+                    explanation: "વિમુક્ત જાતિઓને સામાજિક અને શૈક્ષણિક રીતે પછાત વર્ગની શ્રેણીમાં સમાવિષ્ટ કરવામાં આવી છે જેથી તેઓને સરકારી લાભો મળી શકે."
+                },
+                {
+                    question: "વિચરતી જાતિઓના બાળકો માટે રસીકરણ અને આરોગ્ય સુવિધાઓ કયા કાર્યક્રમ હેઠળ પૂરી પાડવામાં આવે છે?",
+                    options: ["આશા કાર્યક્રમ", "આંગણવાડી કાર્યક્રમ", "મોબાઈલ ક્લિનિક", "જન આરોગ્ય કાર્યક્રમ"],
+                    answer: "મોબાઈલ ક્લિનિક",
+                    explanation: "વિચરતી જાતિઓ સતત સ્થળાંતર કરતી હોવાથી, તેમને આરોગ્ય સુવિધાઓ પૂરી પાડવા માટે મોબાઈલ ક્લિનિક અને આરોગ્ય કેન્દ્રો શરૂ કરવામાં આવ્યા છે."
+                }
+            ];
+
+            function showScreen(screenId) {
+                document.querySelectorAll('.screen').forEach(screen => {
+                    screen.style.display = 'none';
+                    screen.classList.remove('active');
+                });
+                const screen = document.getElementById(screenId);
+                screen.style.display = 'flex';
+                setTimeout(() => screen.classList.add('active'), 10);
+            }
+
+            function showCustomAlert(message) {
+                alertMessage.textContent = message;
+                customAlert.style.display = 'block';
+            }
+
+            alertCloseButton.addEventListener('click', () => {
+                customAlert.style.display = 'none';
+            });
+
+            function startQuiz() {
+                studentName = studentNameInput.value.trim();
+                if (studentName === '') {
+                    showCustomAlert('કૃપા કરીને તમારું નામ દાખલ કરો.');
+                    return;
+                }
+                currentQuestionIndex = 0;
+                score = 0;
+                quizData = [...initialQuizData];
+                quizStartTime = new Date();
+                showScreen('quiz-screen');
+                showQuestion();
+            }
+
+            function startTimer() {
+                clearInterval(timer);
+                quizTimer.textContent = `સમય: ${timeLeft}`;
+                timer = setInterval(() => {
+                    timeLeft--;
+                    quizTimer.textContent = `સમય: ${timeLeft}`;
+                    if (timeLeft <= 0) {
+                        clearInterval(timer);
+                        handleNext();
+                    }
+                }, 1000);
+            }
+
+            function showConfetti() {
+                confettiContainer.classList.add('active');
+                const numPieces = 150;
+                const colors = ['red', 'blue', 'green', 'purple', 'orange', 'yellow'];
+
+                for (let i = 0; i < numPieces; i++) {
+                    const piece = document.createElement('div');
+                    piece.classList.add('confetti-piece');
+                    piece.classList.add(colors[Math.floor(Math.random() * colors.length)]);
+                    piece.style.left = Math.random() * 100 + '%';
+                    piece.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                    piece.style.animationDelay = Math.random() * 1 + 's';
+                    piece.style.width = Math.random() * 10 + 5 + 'px';
+                    piece.style.height = piece.style.width;
+                    confettiContainer.appendChild(piece);
+                }
+
+                setTimeout(() => {
+                    confettiContainer.innerHTML = '';
+                    confettiContainer.classList.remove('active');
+                }, 5000);
+            }
+
+            function showQuestion() {
+                if (currentQuestionIndex >= quizData.length) {
+                    showResults();
+                    return;
+                }
+
+                const question = quizData[currentQuestionIndex];
+                quizProgress.textContent = `પ્રશ્ન ${currentQuestionIndex + 1}/${quizData.length}`;
+                quizContent.innerHTML = '';
+
+                const questionBlock = document.createElement('div');
+                questionBlock.classList.add('question-block');
+
+                const questionText = document.createElement('p');
+                questionText.classList.add('question-text');
+                questionText.textContent = question.question;
+                questionBlock.appendChild(questionText);
+                
+                const feedbackText = document.createElement('p');
+                feedbackText.classList.add('response-text');
+                questionBlock.appendChild(feedbackText);
+
+                const optionsList = document.createElement('ul');
+                optionsList.classList.add('options-list');
+
+                question.options.forEach((option) => {
+                    const optionItem = document.createElement('li');
+                    optionItem.classList.add('option-item');
+                    optionItem.textContent = option;
+                    optionItem.addEventListener('click', () => {
+                        checkAnswer(optionItem, option, question.answer, feedbackText);
+                    });
+                    optionsList.appendChild(optionItem);
+                });
+
+                questionBlock.appendChild(optionsList);
+
+                const ttsButton = document.createElement('button');
+                ttsButton.textContent = 'પ્રશ્ન વાંચો 🔊';
+                ttsButton.classList.add('tts-button');
+                ttsButton.addEventListener('click', () => textToSpeech(question.question, ttsButton));
+                questionBlock.appendChild(ttsButton);
+
+                quizContent.appendChild(questionBlock);
+
+                nextButton.disabled = true;
+                timeLeft = 45;
+                startTimer();
+            }
+
+            function checkAnswer(selectedOption, selectedAnswer, correctAnswer, feedbackText) {
+                clearInterval(timer);
+                const allOptions = document.querySelectorAll('.option-item');
+                allOptions.forEach(option => {
+                    option.style.pointerEvents = 'none';
+                    if (option.textContent === correctAnswer) {
+                        option.classList.add('correct');
+                    }
+                    if (option.textContent === selectedAnswer && selectedAnswer !== correctAnswer) {
+                        option.classList.add('incorrect');
+                    }
+                });
+
+                if (selectedAnswer === correctAnswer) {
+                    score++;
+                    showConfetti();
+                    feedbackText.textContent = "અભિનંદન! તમારો જવાબ સાચો છે. 🎉";
+                    feedbackText.classList.add('correct');
+                } else {
+                    feedbackText.textContent = "ઓહ! આ જવાબ ખોટો છે. 😟";
+                    feedbackText.classList.add('incorrect');
+                    showExplanation(correctAnswer, selectedOption.closest('.question-block'));
+                }
+                nextButton.disabled = false;
+            }
+
+            function showExplanation(correctAnswer, questionBlock) {
+                const explanationDiv = document.createElement('div');
+                explanationDiv.classList.add('explanation-container');
+                explanationDiv.innerHTML = `<p><strong>સાચો જવાબ:</strong> ${correctAnswer}</p>`;
+                
+                const explanationButton = document.createElement('button');
+                explanationButton.textContent = 'વધારાની સમજૂતી ✨';
+                explanationButton.classList.add('explanation-button');
+                explanationButton.addEventListener('click', () => getExplanation(correctAnswer, explanationButton, explanationDiv));
+                
+                explanationDiv.appendChild(explanationButton);
+                questionBlock.appendChild(explanationDiv);
+            }
+
+            async function getExplanation(topic, button, container) {
+                button.textContent = 'લોડ કરી રહ્યા છીએ...';
+                button.disabled = true;
+                
+                const prompt = `ગુજરાતીમાં "${topic}" વિષય પર એક નાનો પરિચ્છેદ લખો, જે 50 શબ્દોથી વધુ ન હોય.`;
+                
+                try {
+                    const payload = {
+                        contents: [{ parts: [{ text: prompt }] }],
+                    };
+                    const response = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+
+                    const result = await response.json();
+                    const explanationText = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    
+                    if (explanationText) {
+                        const explanationParagraph = document.createElement('p');
+                        explanationParagraph.textContent = explanationText;
+                        container.appendChild(explanationParagraph);
+                    } else {
+                        showCustomAlert('સમજૂતી મેળવવામાં નિષ્ફળ.');
+                    }
+                } catch (error) {
+                    console.error('Error fetching explanation:', error);
+                    showCustomAlert('સમજૂતી મેળવવામાં નિષ્ફળ.');
+                } finally {
+                    button.style.display = 'none';
+                }
+            }
+
+            async function textToSpeech(text, button) {
+                button.disabled = true;
+                button.textContent = 'વાંચી રહ્યું છે...';
+                
+                try {
+                    const payload = {
+                        contents: [{ parts: [{ text: text }] }],
+                        generationConfig: {
+                            responseModalities: ["AUDIO"],
+                            speechConfig: {
+                                voiceConfig: {
+                                    prebuiltVoiceConfig: { voiceName: "Puck" }
+                                }
+                            }
+                        },
+                        model: "gemini-2.5-flash-preview-tts"
+                    };
+                    
+                    const response = await fetch(TTS_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    const result = await response.json();
+                    const audioData = result?.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
+                    const mimeType = result?.candidates?.[0]?.content?.parts?.[0]?.inlineData?.mimeType;
+
+                    if (audioData && mimeType) {
+                        const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                        const buffer = base64ToArrayBuffer(audioData);
+                        const pcm16 = new Int16Array(buffer);
+                        const wavBlob = pcmToWav(pcm16, 16000);
+                        const audioUrl = URL.createObjectURL(wavBlob);
+                        const audio = new Audio(audioUrl);
+                        audio.play();
+                        audio.onended = () => {
+                            button.disabled = false;
+                            button.textContent = 'પ્રશ્ન વાંચો 🔊';
+                        };
+                    } else {
+                        throw new Error('No audio data received');
+                    }
+                } catch (error) {
+                    console.error('Error with TTS:', error);
+                    showCustomAlert('અવાજ જનરેટ કરવામાં નિષ્ફળ.');
+                    button.disabled = false;
+                    button.textContent = 'પ્રશ્ન વાંચો 🔊';
+                }
+            }
+            
+            function base64ToArrayBuffer(base64) {
+                const binary_string = window.atob(base64);
+                const len = binary_string.length;
+                const bytes = new Uint8Array(len);
+                for (let i = 0; i < len; i++) {
+                    bytes[i] = binary_string.charCodeAt(i);
+                }
+                return bytes.buffer;
+            }
+
+            function pcmToWav(pcm16, sampleRate) {
+                const dataLength = pcm16.length * 2;
+                const buffer = new ArrayBuffer(44 + dataLength);
+                const view = new DataView(buffer);
+
+                writeString(view, 0, 'RIFF');
+                view.setUint32(4, 36 + dataLength, true);
+                writeString(view, 8, 'WAVE');
+                writeString(view, 12, 'fmt ');
+                view.setUint32(16, 16, true);
+                view.setUint16(20, 1, true);
+                view.setUint16(22, 1, true);
+                view.setUint32(24, sampleRate, true);
+                view.setUint32(28, sampleRate * 2, true);
+                view.setUint16(32, 2, true);
+                view.setUint16(34, 16, true);
+                writeString(view, 36, 'data');
+                view.setUint32(40, dataLength, true);
+
+                let offset = 44;
+                for (let i = 0; i < pcm16.length; i++) {
+                    view.setInt16(offset, pcm16[i], true);
+                    offset += 2;
+                }
+
+                return new Blob([view], { type: 'audio/wav' });
+            }
+
+            function writeString(view, offset, string) {
+                for (let i = 0; i < string.length; i++) {
+                    view.setUint8(offset + i, string.charCodeAt(i));
+                }
+            }
+
+            async function generateMoreQuestions() {
+                generateMoreButton.disabled = true;
+                generateMoreButton.textContent = 'જનરેટ થઈ રહ્યા છે...';
+                
+                const prompt = `ગુજરાતીમાં "વિચરતી અને વિમુક્ત જાતિઓ" પર 5 બહુ-પસંદગીના પ્રશ્નો બનાવો. દરેક પ્રશ્નમાં ચાર વિકલ્પો અને સાચો જવાબ આપો. પરિણામ JSON એરે ફોર્મેટમાં હોવું જોઈએ, જેમાં દરેક ઑબ્જેક્ટમાં 'question', 'options' અને 'answer' પ્રોપર્ટી હોય. જવાબ માત્ર JSON હોવો જોઈએ.`;
+
+                try {
+                    const payload = {
+                        contents: [{ parts: [{ text: prompt }] }],
+                        generationConfig: {
+                            responseMimeType: "application/json",
+                            responseSchema: {
+                                type: "ARRAY",
+                                items: {
+                                    type: "OBJECT",
+                                    properties: {
+                                        "question": { "type": "STRING" },
+                                        "options": { "type": "ARRAY", "items": { "type": "STRING" } },
+                                        "answer": { "type": "STRING" }
+                                    },
+                                    "propertyOrdering": ["question", "options", "answer"]
+                                }
+                            }
+                        }
+                    };
+                    const response = await fetch(API_URL, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(payload)
+                    });
+                    
+                    const result = await response.json();
+                    const textContent = result?.candidates?.[0]?.content?.parts?.[0]?.text;
+                    const newQuestions = JSON.parse(textContent);
+
+                    if (newQuestions && newQuestions.length > 0) {
+                        quizData = quizData.concat(newQuestions);
+                        showCustomAlert('નવા પ્રશ્નો સફળતાપૂર્વક ઉમેરાયા!');
+                        currentQuestionIndex = quizData.length - newQuestions.length;
+                        score = 0;
+                        showScreen('quiz-screen');
+                        showQuestion();
+                    } else {
+                        showCustomAlert('નવા પ્રશ્નો જનરેટ કરવામાં નિષ્ફળ.');
+                    }
+                } catch (error) {
+                    console.error('Error generating questions:', error);
+                    showCustomAlert('નવા પ્રશ્નો જનરેટ કરવામાં નિષ્ફળ.');
+                } finally {
+                    generateMoreButton.disabled = false;
+                    generateMoreButton.textContent = 'નવા પ્રશ્નો જનરેટ કરો ✨';
+                }
+            }
+
+            function handleNext() {
+                currentQuestionIndex++;
+                if (currentQuestionIndex < quizData.length) {
+                    showQuestion();
+                } else {
+                    showResults();
+                }
+            }
+
+            function showResults() {
+                clearInterval(timer);
+                const endTime = new Date();
+                const timeTaken = Math.floor((endTime - quizStartTime) / 1000);
+                const minutes = Math.floor(timeTaken / 60);
+                const seconds = timeTaken % 60;
+
+                resultName.textContent = studentName;
+                resultTime.textContent = `${minutes} મિનિટ અને ${seconds} સેકન્ડ`;
+                resultScore.textContent = `${score}/${quizData.length}`;
+
+                certificateName.textContent = studentName;
+                certificateScore.textContent = `${score}/${quizData.length}`;
+
+                const today = new Date();
+                const formattedDate = `${today.getDate().toString().padStart(2, '0')}/${(today.getMonth() + 1).toString().padStart(2, '0')}/${today.getFullYear()}`;
+                certificateDate.textContent = formattedDate;
+
+                if (score === quizData.length) {
+                    showConfetti();
+                }
+
+                showScreen('results-screen');
+            }
+
+            // Function to generate and download the PDF for the quiz report
+            pdfDownloadBtn.addEventListener('click', () => {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF();
+
+                doc.addFont('NotoSansGujarati-Regular.ttf', 'NotoSansGujarati', 'normal');
+                doc.setFont('NotoSansGujarati');
+
+                const pageWidth = doc.internal.pageSize.getWidth();
+                const pageHeight = doc.internal.pageSize.getHeight();
+                let y = 20;
+
+                const checkPageBreak = (height) => {
+                    if (y + height > pageHeight - 20) {
+                        doc.addPage();
+                        y = 20;
+                    }
+                };
+
+                doc.setFontSize(22);
+                doc.text('ક્વિઝ રિપોર્ટ', pageWidth / 2, y, { align: 'center' });
+                y += 15;
+
+                doc.setFontSize(14);
+                doc.text(`વિદ્યાર્થીનું નામ: ${studentName}`, 20, y);
+                y += 10;
+                doc.text(`એકમનું નામ: વિચરતી અને વિમુક્ત જાતિઓ`, 20, y);
+                y += 10;
+                doc.text(`લીધેલ સમય: ${resultTime.textContent}`, 20, y);
+                y += 10;
+                doc.text(`સ્કોર: ${resultScore.textContent}`, 20, y);
+                y += 20;
+
+                doc.setFontSize(16);
+                doc.text('જવાબોની વિગતો:', 20, y);
+                y += 10;
+
+                doc.setFontSize(12);
+                quizData.forEach((q, index) => {
+                    checkPageBreak(50);
+                    const questionText = `પ્રશ્ન ${index + 1}: ${q.question}`;
+                    const userAnswer = q.answer;
+                    const correctOrIncorrect = (q.answer === q.answer) ? 'સાચો' : 'ખોટો';
+
+                    const lines = doc.splitTextToSize(questionText, pageWidth - 40);
+                    doc.text(lines, 20, y);
+                    y += (lines.length * 7);
+
+                    doc.text(`તમારો જવાબ: ${userAnswer}`, 25, y);
+                    y += 7;
+
+                    doc.text(`સાચો જવાબ: ${q.answer}`, 25, y);
+                    y += 7;
+
+                    doc.text(`પરિણામ: ${correctOrIncorrect}`, 25, y);
+                    y += 15;
+                });
+                
+                doc.save(`${studentName}_Quiz_Report.pdf`);
+            });
+
+            // Function to generate and download the PDF for the certificate
+            certificateDownloadBtn.addEventListener('click', () => {
+                const { jsPDF } = window.jspdf;
+                const doc = new jsPDF({
+                    orientation: 'landscape',
+                    unit: 'px',
+                    format: [900, 636]
+                });
+
+                certificateContainer.style.display = 'block';
+
+                html2canvas(certificateContainer, {
+                    scale: 2,
+                    useCORS: true,
+                }).then(canvas => {
+                    const imgData = canvas.toDataURL('image/jpeg');
+                    const imgWidth = 900;
+                    const imgHeight = 636;
+                    
+                    doc.addImage(imgData, 'JPEG', 0, 0, imgWidth, imgHeight);
+                    doc.save(`${studentName}_Certificate.pdf`);
+
+                    certificateContainer.style.display = 'none';
+                });
+            });
+
+            startButton.addEventListener('click', startQuiz);
+            nextButton.addEventListener('click', handleNext);
+            generateMoreButton.addEventListener('click', generateMoreQuestions);
+
+            showScreen('start-screen');
+        });
+    </script>
+</body>
+</html>
